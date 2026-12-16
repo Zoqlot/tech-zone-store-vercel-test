@@ -1,0 +1,146 @@
+/* manage.css — Manage page (add / edit / delete products).
+   Loaded AFTER landing.css and products.css; reuses their theme variables. */
+
+.text-accent { color: var(--accent); }
+
+[data-theme="light"] .btn-outline {
+    background: var(--bg-surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+[data-theme="light"] .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+.manage-section { padding: 32px 0 72px; background-color: var(--bg-dark); }
+
+.manage-layout {
+    display: grid;
+    grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.manage-panel {
+    position: sticky;
+    top: calc(var(--nav-h) + 16px);
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-surface);
+}
+.manage-panel.is-editing { border-color: var(--accent); }
+.manage-panel h2 { margin-bottom: 18px; font-size: 1.25rem; }
+
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; min-width: 0; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field label { font-size: 0.85rem; font-weight: 600; }
+.field small { font-size: 0.78rem; color: var(--muted); }
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-dark);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.95rem;
+}
+.field textarea { resize: vertical; min-height: 96px; }
+.field input[readonly] { opacity: 0.65; cursor: not-allowed; }
+.field select option { background: var(--bg-dark); color: var(--text); }
+.field.has-error input,
+.field.has-error select,
+.field.has-error textarea { border-color: #e5484d; }
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible,
+.manage-table button:focus-visible,
+.manage-table a:focus-visible,
+.form-actions .btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.form-msg { min-height: 1.3em; margin-bottom: 10px; font-size: 0.88rem; }
+.form-msg.is-error { color: #e5484d; }
+.form-msg.is-ok { color: #2f9e62; }
+
+.form-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.form-actions .btn { border: 1px solid transparent; font: inherit; font-weight: 700; cursor: pointer; }
+.form-actions .btn-outline { border-color: var(--border); }
+.form-actions .btn[disabled] { opacity: 0.6; cursor: wait; }
+
+.manage-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.manage-toolbar .result-count { margin: 0; }
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-surface);
+}
+
+.manage-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+.manage-table th,
+.manage-table td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.manage-table th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.manage-table tbody tr:last-child td { border-bottom: 0; }
+.manage-table tbody tr:hover { background: var(--bg-surface-hover); }
+.manage-table tr.is-editing { background: rgba(255, 196, 0, 0.1); }
+.manage-table .num { text-align: right; white-space: nowrap; }
+
+.manage-table .p-name { font-weight: 700; color: var(--text); text-decoration: none; }
+.manage-table .p-name:hover { color: var(--accent); }
+.manage-table .p-id { display: block; font-size: 0.78rem; color: var(--muted); }
+
+.row-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.row-btn {
+    padding: 7px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--bg-dark);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.row-btn:hover { border-color: var(--accent); color: var(--accent); }
+.row-btn.danger:hover { border-color: #e5484d; color: #e5484d; }
+.row-btn.danger.confirming { background: #e5484d; border-color: #e5484d; color: #fff; }
+.row-btn[disabled] { opacity: 0.5; cursor: wait; }
+
+.status-msg { padding: 32px 0; text-align: center; color: var(--muted); }
+.status-msg.is-error { color: #e5484d; }
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%);
+    z-index: 200;
+    max-width: 90vw;
+    padding: 12px 20px;
+    border-radius: 10px;
+    background: #111318;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    font-size: 0.92rem;
+}
+.toast.is-error { background: #b3262b; }
+
+@media (max-width: 900px) {
+    .manage-layout { grid-template-columns: 1fr; }
+    .manage-panel { position: static; }
+}

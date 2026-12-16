@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Tech Zone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="pics/tech_zone.png">
+  <link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="about.css">
+  <script src="config.js" defer></script>
+    <script src="common.js" defer></script>
+  <script src="about.js" defer></script>
+</head>
+<body id="top">
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html#Home" class="logo">
+        <img src="pics/tech_zone.png" alt="Tech Zone Logo">
+        <span>TECH <strong>ZONE</strong></span>
+      </a>
+
+      <ul id="navList">
+        <li><a href="index.html#Home">Home</a></li>
+        <li><a href="about.html" class="active" aria-current="page">About Us</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="manage.html">Manage</a></li>
+        <li><a href="index.html#Contact_Us">Contact Us</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Switch to Light Mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <a href="checkout.html" class="nav-cta">Buy Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-art" src="pics/landing_page.jpeg" alt="" aria-hidden="true">
+      <div class="container hero-inner">
+        <span class="badge">About Tech Zone</span>
+        <h1 id="hero-title">Powering Your World with <span class="text-accent">Next-Gen</span> Tech</h1>
+        <p class="hero-text">Tech Zone is a modern electronics store for people who love great devices. We bring you smartphones, tablets, laptops and desktop PCs at fair prices, with a shopping experience that is simple from the first click to the front door.</p>
+        <div class="hero-actions">
+          <a href="products.html" class="btn btn-primary">Shop Now</a>
+          <a href="#our-story" class="btn btn-secondary">Our Story</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="our-story" aria-labelledby="story-title">
+      <div class="container split reveal">
+        <div>
+          <span class="eyebrow">Our Story</span>
+          <h2 id="story-title" class="section-title">Built by people who love technology</h2>
+        </div>
+        <div class="split-text">
+          <p>Tech Zone started with a simple observation: buying electronics online should not feel confusing or risky. Specs are hard to compare, prices are all over the place, and it is rarely clear who to ask when something goes wrong.</p>
+          <p>We set out to build a store that fixes this. We carefully select every product, describe it in plain language, and keep the whole journey, from browsing to checkout, clear and straightforward.</p>
+          <p>Today, Tech Zone brings together the devices people use every day for work, study, gaming and creativity, all in one place.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="mission-title">
+      <div class="container">
+        <div class="mission-card reveal">
+          <div class="mission-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+          <div>
+            <span class="eyebrow">Our Mission</span>
+            <h2 id="mission-title" class="section-title">An easy and trustworthy way to shop for tech</h2>
+            <p>Our mission is to give every customer a smooth online shopping experience they can rely on. That means honest product information, transparent pricing and a checkout process that respects your time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Why Choose Us</span>
+          <h2 id="why-title" class="section-title">Everything you expect from a great store</h2>
+        </div>
+        <div class="grid grid-4">
+          <article class="feature-card reveal">
+            <div class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M8 3l4 6 4-6"/></svg></div>
+            <h3>Quality Products</h3>
+            <p>Every device in our catalog is selected for performance, reliability and long-term value.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg></div>
+            <h3>Competitive Prices</h3>
+            <p>Fair, transparent prices across all categories, so you get more for your budget.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <h3>Secure Shopping</h3>
+            <p>A safe, protected checkout experience so you can order with confidence.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg></div>
+            <h3>Customer Support</h3>
+            <p>A friendly team ready to help you choose, order and get the most from your device.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="categories-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Our Categories</span>
+          <h2 id="categories-title" class="section-title">Find the right device for you</h2>
+        </div>
+        <div class="grid grid-4">
+          <a href="products.html?category=gaming-pcs" class="category-card reveal">
+            <img src="pics/cat_gaming_pc.jpg" alt="Gaming PCs" loading="lazy">
+            <h3>Gaming PCs</h3>
+          </a>
+          <a href="products.html?category=laptops" class="category-card reveal">
+            <img src="pics/cat_laptops.jpg" alt="Laptops" loading="lazy">
+            <h3>Laptops</h3>
+          </a>
+          <a href="products.html?category=monitors" class="category-card reveal">
+            <img src="pics/cat_monitors.jpg" alt="Monitors" loading="lazy">
+            <h3>Monitors</h3>
+          </a>
+          <a href="products.html?category=accessories" class="category-card reveal">
+            <img src="pics/cat_accessories.jpg" alt="Accessories" loading="lazy">
+            <h3>Accessories</h3>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="team-title">
+      <div class="container">
+        <div class="section-head section-head-center reveal">
+          <span class="eyebrow">Our Team</span>
+          <h2 id="team-title" class="section-title">Meet the people behind Tech Zone</h2>
+          <p class="section-sub">A passionate team that designs, builds and polishes every part of the store, one detail at a time.</p>
+        </div>
+        <div class="team-grid">
+          <article class="member-card reveal" style="--i:0">
+            <div class="member-photo">
+              <span class="member-initials" aria-hidden="true">ME</span>
+              <img src="pics/Eng Mahmoud Eid.jpeg" alt="Mahmoud Eid" loading="lazy">
+            </div>
+            <h3>Mahmoud Eid</h3>
+            <p class="member-role">Team Member</p>
+          </article>
+          <article class="member-card reveal" style="--i:1">
+            <div class="member-photo">
+              <span class="member-initials" aria-hidden="true">FA</span>
+              <img src="pics/Eng Fares Ahmed.jpeg" alt="Fares Ahmed" loading="lazy">
+            </div>
+            <h3>Fares Ahmed</h3>
+            <p class="member-role">Team Member</p>
+          </article>
+          <article class="member-card reveal" style="--i:2">
+            <div class="member-photo">
+              <span class="member-initials" aria-hidden="true">FH</span>
+              <img src="pics/Eng Fares Hesham.jpeg" alt="Fares Hesham" loading="lazy">
+            </div>
+            <h3>Fares Hesham</h3>
+            <p class="member-role">Team Member</p>
+          </article>
+          <article class="member-card reveal" style="--i:3">
+            <div class="member-photo">
+              <span class="member-initials" aria-hidden="true">MA</span>
+              <img src="pics/Eng Mohamed Allam.jpeg" alt="Mohamed Allam" loading="lazy">
+            </div>
+            <h3>Mohamed Allam</h3>
+            <p class="member-role">Team Member</p>
+          </article>
+          <article class="member-card reveal" style="--i:4">
+            <div class="member-photo">
+              <span class="member-initials" aria-hidden="true">AS</span>
+              <img src="pics/Ahmed Saad.jpeg" alt="Ahmed Saad" loading="lazy">
+            </div>
+            <h3>Ahmed Saad</h3>
+            <p class="member-role">Team Member</p>
+          </article>
+          <article class="member-card reveal" style="--i:5">
+            <div class="member-photo">
+              <span class="member-initials" aria-hidden="true">MS</span>
+              <img src="pics/Eng Mohamed Shikhon.jpeg" alt="Mohamed Shikhon" loading="lazy">
+            </div>
+            <h3>Mohamed Shikhon</h3>
+            <p class="member-role">Team Member</p>
+          </article>
+          <article class="member-card reveal" style="--i:6">
+            <div class="member-photo">
+              <span class="member-initials" aria-hidden="true">MT</span>
+              <img src="pics/Eng Mohamed Talat.jpeg" alt="Mohamed Talat" loading="lazy">
+            </div>
+            <h3>Mohamed Talat</h3>
+            <p class="member-role">Team Member</p>
+          </article>
+          <article class="member-card reveal" style="--i:7">
+            <div class="member-photo">
+              <span class="member-initials" aria-hidden="true">MS</span>
+              <img src="pics/Eng Mohamed Sabra.jpeg" alt="Mohamed Sabra" loading="lazy">
+            </div>
+            <h3>Mohamed Sabra</h3>
+            <p class="member-role">Team Member</p>
+          </article>
+          <article class="member-card reveal" style="--i:8">
+            <div class="member-photo">
+              <span class="member-initials" aria-hidden="true">MA</span>
+              <img src="pics/Eng Mahmoud Abdelrahman.jpeg" alt="Mahmoud Abdelrahman" loading="lazy">
+            </div>
+            <h3>Mahmoud Abdelrahman</h3>
+            <p class="member-role">Team Member</p>
+          </article>
+          <article class="member-card reveal" style="--i:9">
+            <div class="member-photo">
+              <span class="member-initials" aria-hidden="true">YA</span>
+              <img src="pics/Eng Yassin Ali.jpeg" alt="Yassin Ali" loading="lazy">
+            </div>
+            <h3>Yassin Ali</h3>
+            <p class="member-role">Team Member</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta reveal">
+          <h2 id="cta-title">Ready to upgrade your setup?</h2>
+          <p>Explore our latest devices and find your next favorite piece of tech.</p>
+          <a href="products.html" class="btn btn-primary">Shop Now</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand" aria-label="Tech Zone home">
+            <img src="pics/tech_zone.png" alt="Tech Zone logo" class="brand-logo">
+            <span class="brand-name">TECH <span>ZONE</span></span>
+          </a>
+        </div>
+        <div class="footer-col">
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="#top" id="footer-about-link">About Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <ul class="footer-links">
+            <li><a href="index.html#Contact_Us">Contact Us</a></li>
+            <li><a href="index.html#Showrooms">Locations</a></li>
+            <li><a href="index.html#Why_Choose_Us">Warranty &amp; FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Contact Info</h3>
+          <ul>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>+20 127 874 6918</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Alexandria &amp; Cairo, Egypt</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <ul class="footer-links">
+            <li>sales@techzone.eg</li>
+            <li>builds@techzone.eg</li>
+            <li>support@techzone.eg</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>&copy; <span id="current-year">2026</span> Tech Zone Hardware &amp; Gear. All Rights Reserved.</span>
+        <div class="socials">
+          <a href="index.html#Contact_Us" aria-label="LinkedIn">in</a>
+          <a href="index.html#Contact_Us" aria-label="Instagram"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
+          <a href="index.html#Contact_Us" aria-label="Facebook">f</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
