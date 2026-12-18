@@ -15,8 +15,8 @@ $fallbacks = @{
     "core-i7-14700k" = @("https://www.elryan.com/img/600/600/resize/catalog/product/6/6/6629030a237b9c004bd0dd1442061wha-72953.jpg")
     "ddr5-32gb-kit" = @("https://www.games-store.ae/web/image/product.template/27122/image_1920?unique=02d93d6")
     "zone-starter-1080p" = @("https://www.avadirect.com/PictureResizeH/1200?id=%2Fproduct_images%2Fshowrooms%2F864_0_AVA-70371301.jpg")
-    "zone-pro-1440p" = @("https://www.hoengagerstore.com/cdn/shop/files/UPW9600X907GRE12G-01.jpg?v=1790154302&width=1200")
-    "mechanical-keyboard-75" = @("https://cdn.shopify.com/s/files/1/0589/2508/8957/files/4_1f34457a-34bb-4823-8231-3e73fbd13e70_600x600.jpg?v=1665380462")
+    "zone-pro-1440p" = @("https://i.ebayimg.com/images/g/X7cAAOSwW-xjeYn2/s-l1200.jpg", "https://static.plasico.bg/thumbs/12/221208102543powercase-icelil-310-a06-gpu-300mm.jpg")
+    "mechanical-keyboard-75" = @("https://images-na.ssl-images-amazon.com/images/I/61FwT4e8wVL.jpg", "https://www.tvexperten.com/images/products/glorious-gmmk-3-75-black-pre-built-iso-fox-linear.jpg")
 }
 
 # Read IDs and image URLs directly from backend\data.js.
