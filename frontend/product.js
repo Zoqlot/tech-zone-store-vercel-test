@@ -1,5 +1,5 @@
-// product.js — loaded ONLY on product.html (the Details page)
-// Reads ?id=legion-5 from the address bar and calls GET /api/products/:id.
+
+// product.js — loaded ONLY on product.html
 (function () {
     'use strict';
 
@@ -26,41 +26,55 @@
     };
 
     const $ = id => document.getElementById(id);
+
     const status = $('detailStatus');
     const card = $('detailCard');
     const errorBox = $('detailError');
+
     if (!card) return;
 
-    const priceFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+    const priceFormat = new Intl.NumberFormat('en-US', {
+        maximumFractionDigits: 0
+    });
+
     const formatPrice = value => priceFormat.format(value) + ' EGP';
 
     function el(tag, className, text) {
         const node = document.createElement(tag);
+
         if (className) node.className = className;
         if (text !== undefined) node.textContent = text;
+
         return node;
     }
 
     function showError(title, text) {
         status.hidden = true;
         card.hidden = true;
+
         $('errorTitle').textContent = title;
         $('errorText').textContent = text;
+
         errorBox.hidden = false;
         document.title = title + ' | Tech Zone';
     }
 
     function renderProduct(product) {
         document.title = product.name + ' | Tech Zone';
+
         $('crumbName').textContent = product.name;
         $('detailType').textContent = product.type;
         $('detailName').textContent = product.name;
-        $('detailCategory').textContent = 'Category: ' + (CATEGORY_LABELS[product.category] || product.category);
+
+        $('detailCategory').textContent =
+            'Category: ' + (CATEGORY_LABELS[product.category] || product.category);
+
         $('detailPrice').textContent = formatPrice(product.price);
         $('detailId').textContent = product.id;
 
         const media = $('detailMedia');
         media.replaceChildren();
+
         if (product.image) {
             const img = el('img');
             img.src = product.image;
@@ -70,7 +84,9 @@
             media.innerHTML = ICONS[product.category] || '';
         }
 
-        $('detailSpecs').replaceChildren(...product.specs.map(s => el('li', null, s)));
+        $('detailSpecs').replaceChildren(
+            ...product.specs.map(s => el('li', null, s))
+        );
 
         status.hidden = true;
         errorBox.hidden = true;
@@ -78,85 +94,180 @@
 
         const addBtn = $('addToCart');
         const qtyInput = $('qtyInput');
+
         addBtn.onclick = () => {
             let quantity = parseInt(qtyInput.value, 10);
-            if (!Number.isInteger(quantity) || quantity < 1) quantity = 1;
-            if (quantity > 20) quantity = 20;
+
+            if (!Number.isInteger(quantity) || quantity < 1) {
+                quantity = 1;
+            }
+
+            if (quantity > 20) {
+                quantity = 20;
+            }
+
             qtyInput.value = quantity;
 
-            // common.js listens for this event and saves the cart in localStorage
             document.dispatchEvent(new CustomEvent('techzone:add-to-cart', {
-                detail: { product: product, quantity: quantity }
+                detail: {
+                    product: product,
+                    quantity: quantity
+                }
             }));
 
             addBtn.textContent = 'Added ✓';
-            setTimeout(() => { addBtn.textContent = 'Add to cart'; }, 1400);
+
+            setTimeout(() => {
+                addBtn.textContent = 'Add to cart';
+            }, 1400);
         };
     }
 
-    // "More in this category" — uses the ?category= filter of the API
     async function loadRelated(product) {
         try {
-            const res = await fetch(API + '/products?category=' + encodeURIComponent(product.category));
+            const res = await fetch(
+                API + '/products?category=' + encodeURIComponent(product.category)
+            );
+
             if (!res.ok) return;
-            const others = (await res.json()).filter(p => p.id !== product.id).slice(0, 3);
+
+            const others = (await res.json())
+                .filter(p => p.id !== product.id)
+                .slice(0, 3);
+
             if (!others.length) return;
 
             const grid = $('relatedGrid');
+
             grid.replaceChildren(...others.map(p => {
                 const url = 'product.html?id=' + encodeURIComponent(p.id);
+
                 const item = el('article', 'catalog-card');
 
                 const media = el('a', 'catalog-card-media');
                 media.href = url;
                 media.setAttribute('aria-label', 'View details for ' + p.name);
+
+                media.addEventListener('click', () => {
+                    try {
+                        sessionStorage.setItem('techzoneSelectedProductId', p.id);
+                    } catch (err) {
+                        console.error(err);
+                    }
+                });
+
                 media.innerHTML = ICONS[p.category] || '';
 
                 const body = el('div', 'catalog-card-body');
+
                 body.appendChild(el('span', 'catalog-card-type', p.type));
+
                 const h3 = el('h3', 'catalog-card-name');
                 const a = el('a', 'catalog-card-link', p.name);
+
                 a.href = url;
+
+                a.addEventListener('click', () => {
+                    try {
+                        sessionStorage.setItem('techzoneSelectedProductId', p.id);
+                    } catch (err) {
+                        console.error(err);
+                    }
+                });
+
                 h3.appendChild(a);
                 body.appendChild(h3);
-                const footer = el('div', 'catalog-card-footer');
-                footer.appendChild(el('span', 'catalog-card-price', formatPrice(p.price)));
-                body.appendChild(footer);
 
+                const footer = el('div', 'catalog-card-footer');
+                footer.appendChild(
+                    el('span', 'catalog-card-price', formatPrice(p.price))
+                );
+
+                body.append(footer);
                 item.append(media, body);
+
                 return item;
             }));
+
             $('relatedSection').hidden = false;
-        } catch (err) { /* related products are optional */ }
+
+        } catch (err) {
+            console.error('Related products error:', err);
+        }
     }
 
     async function init() {
-        const id = new URLSearchParams(window.location.search).get('id');
+        // First try the product ID in the URL.
+        const params = new URLSearchParams(window.location.search);
+
+        let id = params.get('id');
+
+        // If the URL rewrite removed the query string, recover the ID.
+        if (!id) {
+            try {
+                id = sessionStorage.getItem('techzoneSelectedProductId');
+            } catch (err) {
+                console.error('Could not read selected product:', err);
+            }
+        }
+
+        // Remove the stored ID after retrieving it.
+        try {
+            sessionStorage.removeItem('techzoneSelectedProductId');
+        } catch (err) {
+            console.error(err);
+        }
+
         if (!id || !id.trim()) {
-            showError('No product selected', 'Open a product from the Products page to see its details.');
+            showError(
+                'No product selected',
+                'Open a product from the Products page to see its details.'
+            );
             return;
         }
 
         try {
-            const res = await fetch(API + '/products/' + encodeURIComponent(id.trim()));
+            const res = await fetch(
+                API + '/products/' + encodeURIComponent(id.trim())
+            );
+
             if (res.status === 404) {
-                showError('Product not found', 'We could not find a product with the id “' + id + '”. It may have been removed.');
+                showError(
+                    'Product not found',
+                    'We could not find a product with the id "' + id + '". It may have been removed.'
+                );
                 return;
             }
+
             if (res.status === 400) {
                 const data = await res.json().catch(() => ({}));
-                showError('Invalid request', data.message || 'That product id is not valid.');
+
+                showError(
+                    'Invalid request',
+                    data.message || 'That product id is not valid.'
+                );
                 return;
             }
-            if (!res.ok) throw new Error('Server error');
+
+            if (!res.ok) {
+                throw new Error('Server error: ' + res.status);
+            }
 
             const product = await res.json();
+
             renderProduct(product);
             loadRelated(product);
+
         } catch (err) {
-            showError('Could not load the product', 'Make sure the backend server is running, then refresh the page.');
+            console.error('Product loading error:', err);
+
+            showError(
+                'Could not load the product',
+                'Make sure the backend server is running, then refresh the page.'
+            );
         }
     }
 
     init();
+
 })();

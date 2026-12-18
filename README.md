@@ -13,83 +13,134 @@ An online store for gaming PCs, laptops, monitors, PC components and accessories
 - About page with team members
 - Dark and light theme toggle that remembers your choice
 
-## Tech stack
+## Screenshots
 
-| Layer    | Technology                                                  |
-| -------- | ----------------------------------------------------------- |
-| Frontend | HTML, CSS, vanilla JavaScript (no build step)               |
-| Backend  | Node.js, Express 5, Mongoose 9, CORS, dotenv                |
-| Database | MongoDB (collections `Products` and `Orders`)               |
-| Dev tool | nodemon                                                     |
+### Home Page
 
-## Project structure
+| Light Theme | Dark Theme |
+|---|---|
+| ![Home Page - Light Theme](docs/screenshots/home-light.png) | ![Home Page - Dark Theme](docs/screenshots/home-dark.png) |
 
-```
-TechZone-Handover/
-├── .gitignore               # ignores node_modules/, .env, *.bak, .DS_Store
+### Products and Product Details
+
+| Products Catalogue | Product Details |
+|---|---|
+| ![Products Page](docs/screenshots/products.png) | ![Product Details](docs/screenshots/product-details.png) |
+
+### Cart and Product Management
+
+| Shopping Cart | Manage Products |
+|---|---|
+| ![Shopping Cart](docs/screenshots/cart.png) | ![Manage Products](docs/screenshots/manage-products.png) |
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | HTML, CSS, vanilla JavaScript (no build step) |
+| Backend | Node.js, Express 5, Mongoose 9, CORS, dotenv |
+| Database | MongoDB (collections `Products` and `Orders`) |
+| Dev Tool | nodemon |
+
+## Project Structure
+
+```text
+tech-zone-store/
+├── .gitignore
+├── README.md
+├── docs/
+│   └── screenshots/
+│       ├── home-light.png
+│       ├── home-dark.png
+│       ├── products.png
+│       ├── product-details.png
+│       ├── cart.png
+│       └── manage-products.png
 ├── backend/
-│   ├── server.js            # Express app, validation helpers and all API routes
-│   ├── seed.js              # Loads products from data.js into MongoDB (upsert)
-│   ├── data.js              # Seed data: 20 products across 5 categories
+│   ├── server.js
+│   ├── seed.js
+│   ├── data.js
 │   ├── models/
-│   │   ├── Product.js       # Product schema
-│   │   └── Order.js         # Order schema
+│   │   ├── Product.js
+│   │   └── Order.js
 │   ├── package.json
-│   ├── package-lock.json
-│   └── .env                 # PORT and MONGODB_URI (placeholder values, see Setup)
+│   └── package-lock.json
 └── frontend/
-    ├── config.js            # API_BASE, the one place that holds the backend URL
-    ├── common.js            # Shared on every page: theme toggle, smooth scroll, navbar cart/login controls
-    ├── index.html / landing.css / landing.js     # Home page
-    ├── products.html / .css / .js                # Catalogue
-    ├── product.html / .css / .js                 # Single product page
-    ├── cart.html / .css / .js                    # Cart
-    ├── checkout.html / .css / .js                # Checkout form and order submission
-    ├── login.html, register.html / auth.css / auth.js   # Accounts
-    ├── manage.html / .css / .js                  # Product management (CRUD)
-    ├── about.html / .css / .js                   # About page
-    └── pics/                # Category images, logo and team photos
+    ├── config.js
+    ├── common.js
+    ├── index.html
+    ├── landing.css
+    ├── landing.js
+    ├── products.html
+    ├── products.css
+    ├── products.js
+    ├── product.html
+    ├── product.css
+    ├── product.js
+    ├── cart.html
+    ├── cart.css
+    ├── cart.js
+    ├── checkout.html
+    ├── checkout.css
+    ├── checkout.js
+    ├── login.html
+    ├── register.html
+    ├── auth.css
+    ├── auth.js
+    ├── manage.html
+    ├── manage.css
+    ├── manage.js
+    ├── about.html
+    ├── about.css
+    ├── about.js
+    └── pics/
 ```
 
-## Getting started
+## Getting Started
 
 ### Prerequisites
 
 - A recent LTS version of [Node.js](https://nodejs.org/) and npm
 - A MongoDB database, either local or [MongoDB Atlas](https://www.mongodb.com/atlas)
 
-### 1. Configure the backend
+### 1. Configure the Backend
 
-`backend/.env` is listed in `.gitignore`. The file in this archive holds placeholder values, so replace them with your own:
+Create a `.env` file inside the `backend` directory:
 
 ```env
 PORT=3000
 MONGODB_URI=<your MongoDB connection string>
 ```
 
-Never commit real credentials.
+The `.env` file is ignored by Git. Never commit real database credentials.
 
-### 2. Install and seed
+### 2. Install Dependencies and Seed the Database
 
 ```bash
 cd backend
 npm install
-npm run seed      # inserts or updates the 20 products from data.js
+npm run seed
 ```
+
+The seed script inserts or updates the 20 products from `data.js` into MongoDB.
 
 The seed script upserts by product `id`, so you can run it again without creating duplicates.
 
-### 3. Start the backend
+### 3. Start the Backend
 
 ```bash
-npm start         # node server.js
-# or, with auto-reload during development:
-npm run dev       # nodemon server.js
+npm start
+```
+
+Or, with automatic reload during development:
+
+```bash
+npm run dev
 ```
 
 The API is then available at `http://localhost:3000`, and `GET /` returns a welcome message.
 
-### 4. Open the frontend
+### 4. Open the Frontend
 
 The frontend is static, so it needs no build step. Either open `frontend/index.html` in a browser or serve the folder, for example:
 
@@ -98,47 +149,46 @@ cd frontend
 npx serve .
 ```
 
-The frontend finds the backend through `frontend/config.js`:
+The frontend finds the backend through `frontend/config.js`. Use the matching API base for your environment:
 
-```js
-window.TechZone.API_BASE = 'http://localhost:3000/api';
-```
+- Local development: `http://localhost:3000/api`
+- Online Vercel test deployment: `https://tech-zone-store-api.vercel.app/api`
 
-If you change the backend port or deploy it elsewhere, edit that one line.
+For this repository's deployed test copy, `frontend/config.js` is set to the Vercel API URL. Sabra's original repository keeps the localhost URL for local development.
 
-## API reference
+## API Reference
 
 Base URL: `http://localhost:3000/api`
 
 ### Products
 
-| Method | Endpoint          | Description                                                    |
-| ------ | ----------------- | -------------------------------------------------------------- |
-| GET    | `/products`       | List all products. Filter with `?category=laptops`             |
-| GET    | `/products/:id`   | Get one product by its string `id`                             |
-| POST   | `/products`       | Create a product                                               |
-| PUT    | `/products/:id`   | Update a product (`id` itself can't be changed)                |
-| DELETE | `/products/:id`   | Delete a product                                               |
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/products` | List all products. Filter with `?category=laptops` |
+| GET | `/products/:id` | Get one product by its string `id` |
+| POST | `/products` | Create a product |
+| PUT | `/products/:id` | Update a product (`id` itself can't be changed) |
+| DELETE | `/products/:id` | Delete a product |
 
-**Product fields**
+**Product Fields**
 
-| Field      | Type       | Notes                                                                           |
-| ---------- | ---------- | ------------------------------------------------------------------------------- |
-| `id`       | string     | Unique slug such as `zone-pro-1440p` (lowercase letters, digits and hyphens)    |
-| `name`     | string     | Required                                                                        |
-| `category` | string     | One of `gaming-pcs`, `laptops`, `monitors`, `components`, `accessories`         |
-| `type`     | string     | Label such as "Gaming PC" or "Graphics card"                                    |
-| `price`    | number     | Non-negative                                                                    |
-| `specs`    | string[]   | At least one non-empty string                                                   |
+| Field | Type | Notes |
+|---|---|---|
+| `id` | string | Unique slug such as `zone-pro-1440p` (lowercase letters, digits and hyphens) |
+| `name` | string | Required |
+| `category` | string | One of `gaming-pcs`, `laptops`, `monitors`, `components`, `accessories` |
+| `type` | string | Label such as "Gaming PC" or "Graphics card" |
+| `price` | number | Non-negative |
+| `specs` | string[] | At least one non-empty string |
 
 ### Orders
 
-| Method | Endpoint   | Description                               |
-| ------ | ---------- | ----------------------------------------- |
-| GET    | `/orders`  | List all orders, newest first             |
-| POST   | `/orders`  | Create an order                           |
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/orders` | List all orders, newest first |
+| POST | `/orders` | Create an order |
 
-**Create-order body**
+**Create-Order Body**
 
 ```json
 {
@@ -150,7 +200,12 @@ Base URL: `http://localhost:3000/api`
   "fullAddress": "12 Example St.",
   "postalCode": "11511",
   "paymentMethod": "cash",
-  "items": [{ "productId": "legion-5", "quantity": 1 }]
+  "items": [
+    {
+      "productId": "legion-5",
+      "quantity": 1
+    }
+  ]
 }
 ```
 
@@ -160,23 +215,28 @@ Base URL: `http://localhost:3000/api`
 - `total` = sum of (price × quantity) **+ 100 EGP** shipping.
 - New orders start with status `pending`. The other statuses are `processing`, `completed` and `cancelled`.
 
-Errors come back as JSON with a `message` field: `400` for validation problems, `404` for an unknown product, `500` for server errors.
+Errors come back as JSON with a `message` field:
+
+- `400` for validation problems
+- `404` for an unknown product
+- `500` for server errors
 
 ## Data
 
 `backend/data.js` holds 20 products in total:
 
-| Category      | Count |
-| ------------- | ----- |
-| `gaming-pcs`  | 3     |
-| `laptops`     | 3     |
-| `monitors`    | 3     |
-| `components`  | 8     |
-| `accessories` | 3     |
+| Category | Count |
+|---|---:|
+| `gaming-pcs` | 3 |
+| `laptops` | 3 |
+| `monitors` | 3 |
+| `components` | 8 |
+| `accessories` | 3 |
+| **Total** | **20** |
 
 To change the catalogue, either edit `data.js` and run `npm run seed` again, or use the management page (`manage.html`).
 
-## How the frontend fits together
+## How the Frontend Fits Together
 
 - Every page loads `config.js` first, then `common.js` (all pages except checkout), then its own script.
 - `common.js` adds the cart icon with item badge and the login/logout controls to the navbar, and handles the theme toggle.
@@ -184,7 +244,7 @@ To change the catalogue, either edit `data.js` and run `npm run seed` again, or 
 - `cart.js` sends logged-out visitors to `login.html?next=checkout.html`.
 - `checkout.js` posts the order to `/api/orders`.
 
-## Known limitations
+## Known Limitations
 
 These are worth knowing before taking the project further:
 
