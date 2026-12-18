@@ -12,6 +12,8 @@ $data = [System.IO.File]::ReadAllText($dataPath)
 $fallbacks = @{
     "ultragear-27" = @("https://media.pichau.com.br/media/catalog/product/cache/2f958555330323e505eba7ce930bdf27/2/7/27gs60f-b.jpg")
     "rx-7800-xt" = @("https://media.ldlc.com/r1600/ld/products/00/06/06/16/LD0006061661.jpg")
+    "core-i7-14700k" = @("https://www.elryan.com/img/600/600/resize/catalog/product/6/6/6629030a237b9c004bd0dd1442061wha-72953.jpg")
+    "ddr5-32gb-kit" = @("https://www.games-store.ae/web/image/product.template/27122/image_1920?unique=02d93d6")
 }
 
 # Read IDs and image URLs directly from backend\data.js.
@@ -31,7 +33,16 @@ try {
     $failed = @()
     foreach ($item in $matches) {
         $id = $item.Groups[1].Value
-        $urls = @($item.Groups[2].Value)
+        $currentImage = $item.Groups[2].Value
+        if ($currentImage.StartsWith("/pics/products/")) {
+            $existingFile = Join-Path $imageDir ([IO.Path]::GetFileName($currentImage))
+            if (Test-Path $existingFile) {
+                Write-Host "Already downloaded; skipping: $currentImage" -ForegroundColor DarkGreen
+                continue
+            }
+        }
+        $urls = @()
+        if (!$currentImage.StartsWith("/pics/products/")) { $urls += $currentImage }
         if ($fallbacks.ContainsKey($id)) { $urls += $fallbacks[$id] }
         Write-Host "[$($success.Count + $failed.Count + 1)/20] $id" -ForegroundColor Cyan
         $saved = $false
