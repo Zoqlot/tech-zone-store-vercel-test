@@ -38,6 +38,23 @@ app.get("/", (req, res) => {
 const Product = require("./models/Product");
 const Order = require("./models/Order");
 
+// Connect on demand so the same Express app works locally and on Vercel.
+// Mongoose reuses the connection across warm serverless invocations.
+let dbConnection;
+app.use(async (req, res, next) => {
+    try {
+        if (mongoose.connection.readyState !== 1) {
+            dbConnection = dbConnection || mongoose.connect(process.env.MONGODB_URI);
+            await dbConnection;
+        }
+        next();
+    } catch (error) {
+        dbConnection = null;
+        console.error("MongoDB Connection Error:", error.message);
+        res.status(500).json({ message: "Database connection failed" });
+    }
+});
+
 // Get All Products (optional category filter)
 app.get("/api/products", async (req, res) => {
     try {
@@ -273,23 +290,6 @@ app.use((error, req, res, next) => {
         return res.status(400).json({ message: "Invalid JSON request body" });
     }
     next(error);
-});
-
-// Connect on demand so the same Express app works locally and on Vercel.
-// Mongoose reuses the connection across warm serverless invocations.
-let dbConnection;
-app.use(async (req, res, next) => {
-    try {
-        if (mongoose.connection.readyState !== 1) {
-            dbConnection = dbConnection || mongoose.connect(process.env.MONGODB_URI);
-            await dbConnection;
-        }
-        next();
-    } catch (error) {
-        dbConnection = null;
-        console.error("MongoDB Connection Error:", error.message);
-        res.status(500).json({ message: "Database connection failed" });
-    }
 });
 
 // Local development only. Vercel imports the exported Express app.
