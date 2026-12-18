@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | Tech Zone</title>
+    <link rel="icon" href="pics/tech_zone.png">
+    <link rel="stylesheet" href="landing.css">
+    <link rel="stylesheet" href="cart.css">
+    <script src="config.js" defer></script>
+    <script src="common.js" defer></script>
+    <script src="cart.js" defer></script>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="nav-inner">
+            <a href="index.html#Home" class="logo">
+                <img src="pics/tech_zone.png" alt="Tech Zone Logo">
+                <span>TECH <strong>ZONE</strong></span>
+            </a>
+
+            <ul id="navList">
+                <li><a href="index.html#Home">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="manage.html">Manage</a></li>
+                <li><a href="index.html#Contact_Us">Contact Us</a></li>
+            </ul>
+
+            <!-- common.js injects the Cart icon + Log In / Log Out buttons into .nav-actions -->
+            <div class="nav-actions">
+                <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Switch to Light Mode">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="23"/>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                        <line x1="1" y1="12" x2="3" y2="12"/>
+                        <line x1="21" y1="12" x2="23" y2="12"/>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+                <a href="checkout.html" class="nav-cta">Buy Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="cart-page">
+        <div class="container">
+            <div class="cart-breadcrumb" role="navigation" aria-label="Breadcrumb">
+                <a href="index.html#Home">Home</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Cart</span>
+            </div>
+            <h1>Your <span class="text-accent">Cart</span></h1>
+            <p class="cart-sub" id="cartSub" aria-live="polite"></p>
+
+            <div class="cart-layout" id="cartLayout" hidden>
+                <section class="cart-items-card" aria-labelledby="itemsTitle">
+                    <div class="cart-items-head">
+                        <h2 id="itemsTitle">Items</h2>
+                        <button type="button" class="link-btn" id="clearCart">Clear cart</button>
+                    </div>
+                    <ul class="cart-list" id="cartList"></ul>
+                </section>
+
+                <aside class="cart-summary" aria-labelledby="summaryTitle">
+                    <h2 id="summaryTitle">Order Summary</h2>
+                    <dl class="summary-rows">
+                        <div class="summary-row"><dt>Items</dt><dd id="sumCount">0</dd></div>
+                        <div class="summary-row"><dt>Subtotal</dt><dd id="sumSubtotal">0 EGP</dd></div>
+                        <div class="summary-row"><dt>Shipping Fee</dt><dd id="sumShipping">0 EGP</dd></div>
+                        <div class="summary-row summary-total"><dt>Total</dt><dd id="sumTotal">0 EGP</dd></div>
+                    </dl>
+                    <a href="checkout.html" class="btn btn-primary summary-btn" id="checkoutBtn">Proceed to Checkout</a>
+                    <p class="summary-note" id="checkoutNote"></p>
+                    <a href="products.html" class="continue-link">&larr; Continue shopping</a>
+                </aside>
+            </div>
+
+            <div class="cart-empty" id="cartEmpty" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>
+                    <path d="M2 3h3l2.5 12.5a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20.5 8H6"/>
+                </svg>
+                <h2>Your cart is empty</h2>
+                <p>Looks like you haven't added anything yet. Browse our gaming PCs, laptops, monitors and more.</p>
+                <a href="products.html" class="btn btn-primary">Browse Products</a>
+            </div>
+        </div>
+    </main>
+
+    <footer id="Contact_Us" class="site-footer-wrap">
+        <div class="footer-light">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <a href="index.html#Home" class="footer-logo">
+                            <img src="pics/tech_zone.png" alt="Tech Zone Logo">
+                            <span>TECH <strong>ZONE</strong></span>
+                        </a>
+                    </div>
+                    <ul class="footer-links">
+                        <li><a href="index.html#Home">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                    <ul class="footer-links">
+                        <li><a href="index.html#Contact_Us">Contact Us</a></li>
+                        <li><a href="index.html#Showrooms">Locations</a></li>
+                        <li><a href="index.html#Why_Choose_Us">Warranty &amp; FAQ</a></li>
+                    </ul>
+                    <div class="footer-contact">
+                        <h4>Contact Info</h4>
+                        <p>&#9742; +20 127 874 6918</p>
+                        <p>&#9906; Alexandria &amp; Cairo, Egypt</p>
+                    </div>
+                    <ul class="footer-links footer-emails">
+                        <li><a href="mailto:sales@techzone.eg">sales@techzone.eg</a></li>
+                        <li><a href="mailto:builds@techzone.eg">builds@techzone.eg</a></li>
+                        <li><a href="mailto:support@techzone.eg">support@techzone.eg</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p>&copy; 2026 Tech Zone Hardware &amp; Gear. All Rights Reserved.</p>
+                <div class="social-links">
+                    <a href="index.html#Contact_Us" aria-label="LinkedIn">in</a>
+                    <a href="index.html#Contact_Us" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                        </svg>
+                    </a>
+                    <a href="index.html#Contact_Us" aria-label="Facebook">f</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

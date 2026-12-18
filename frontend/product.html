@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product | Tech Zone</title>
+    <link rel="icon" href="pics/tech_zone.png">
+    <link rel="stylesheet" href="landing.css">
+    <link rel="stylesheet" href="products.css">
+    <link rel="stylesheet" href="product.css">
+    <script src="config.js" defer></script>
+    <script src="common.js" defer></script>
+    <script src="product.js" defer></script>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="nav-inner">
+            <a href="index.html#Home" class="logo">
+                <img src="pics/tech_zone.png" alt="Tech Zone Logo">
+                <span>TECH <strong>ZONE</strong></span>
+            </a>
+
+            <ul id="navList">
+                <li><a href="index.html#Home">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="products.html" class="active">Products</a></li>
+                <li><a href="manage.html">Manage</a></li>
+                <li><a href="#Contact_Us">Contact Us</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Switch to Light Mode">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="23"/>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                        <line x1="1" y1="12" x2="3" y2="12"/>
+                        <line x1="21" y1="12" x2="23" y2="12"/>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+
+                <a href="checkout.html" class="nav-cta">Buy Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <header class="catalog-header detail-header">
+            <div class="container">
+                <div class="breadcrumb" role="navigation" aria-label="Breadcrumb">
+                    <a href="index.html#Home">Home</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="products.html">Products</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page" id="crumbName">Product</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="detail-section">
+            <div class="container">
+                <p class="status-msg" id="detailStatus" aria-live="polite">Loading product&hellip;</p>
+
+                <article class="detail-card" id="detailCard" hidden>
+                    <div class="detail-media" id="detailMedia"></div>
+                    <div class="detail-info">
+                        <span class="catalog-card-type" id="detailType"></span>
+                        <h1 id="detailName"></h1>
+                        <p class="detail-category" id="detailCategory"></p>
+                        <p class="detail-price" id="detailPrice"></p>
+
+                        <h2 class="detail-subtitle">Specifications</h2>
+                        <ul class="detail-specs" id="detailSpecs"></ul>
+
+                        <div class="detail-actions">
+                            <div class="qty-field">
+                                <label for="qtyInput">Quantity</label>
+                                <input type="number" id="qtyInput" min="1" max="20" value="1">
+                            </div>
+                            <button type="button" class="btn btn-primary detail-add" id="addToCart">Add to cart</button>
+                            <a href="cart.html" class="btn btn-outline">Go to cart</a>
+                        </div>
+                        <p class="detail-sku">Product ID: <code id="detailId"></code></p>
+                    </div>
+                </article>
+
+                <div class="error-box" id="detailError" hidden>
+                    <h2 id="errorTitle">Product not found</h2>
+                    <p id="errorText"></p>
+                    <a href="products.html" class="btn btn-primary">Back to all products</a>
+                </div>
+
+                <section class="related" id="relatedSection" hidden aria-labelledby="relatedTitle">
+                    <h2 id="relatedTitle">More in this category</h2>
+                    <div class="catalog-grid" id="relatedGrid"></div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <!-- Contact CTA Banner & Footer -->
+    <footer id="Contact_Us" class="site-footer-wrap">
+        <div class="container">
+            <div class="cta-banner">
+                <p>Build your dream setup effortlessly—browse our curated hardware and experience unmatched performance and support.</p>
+                <a href="checkout.html" class="cta-banner-btn">Contact Us Today to order your custom rig</a>
+            </div>
+        </div>
+
+        <div class="footer-light">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <a href="index.html#Home" class="footer-logo">
+                            <img src="pics/tech_zone.png" alt="Tech Zone Logo">
+                            <span>TECH <strong>ZONE</strong></span>
+                        </a>
+                    </div>
+
+                    <ul class="footer-links">
+                        <li><a href="index.html#Home">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+
+                    <ul class="footer-links">
+                        <li><a href="#Contact_Us">Contact Us</a></li>
+                        <li><a href="index.html#Showrooms">Locations</a></li>
+                        <li><a href="index.html#Why_Choose_Us">Warranty &amp; FAQ</a></li>
+                    </ul>
+
+                    <div class="footer-contact">
+                        <h4>Contact Info</h4>
+                        <p>&#9742; +20 127 874 6918</p>
+                        <p>&#9906; Alexandria &amp; Cairo, Egypt</p>
+                    </div>
+
+                    <ul class="footer-links footer-emails">
+                        <li><a href="mailto:sales@techzone.eg">sales@techzone.eg</a></li>
+                        <li><a href="mailto:builds@techzone.eg">builds@techzone.eg</a></li>
+                        <li><a href="mailto:support@techzone.eg">support@techzone.eg</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p>&copy; 2026 Tech Zone Hardware &amp; Gear. All Rights Reserved.</p>
+                <div class="social-links">
+                    <a href="#Contact_Us" aria-label="LinkedIn">in</a>
+                    <a href="#Contact_Us" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                        </svg>
+                    </a>
+                    <a href="#Contact_Us" aria-label="Facebook">f</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
