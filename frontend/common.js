@@ -237,6 +237,12 @@
     function renderAuth() {
         authBox.replaceChildren();
         const session = getSession();
+        const isAdmin = Boolean(session && session.role === 'admin');
+        document.querySelectorAll('a[href="manage.html"]').forEach(link => {
+            link.hidden = !isAdmin;
+            link.style.display = isAdmin ? '' : 'none';
+        });
+
         if (session) {
             const user = document.createElement('span');
             user.className = 'nav-user';
