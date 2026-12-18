@@ -18,7 +18,7 @@ const PRODUCTS = [
           specs: ['Core i7 processor', 'GeForce RTX 4050 6 GB', '32 GB RAM, OLED display'] },
 
         // Monitors
-        { id: 'ultragear-27', name: 'LG UltraGear 27"', category: 'monitors', type: 'Gaming monitor', price: 13500, image: 'https://admin.js.qa/cdn-cgi/image/format%3Dwebp%2Cquality%3D80/media/catalog/product/cache/ad992bc691f4810f5e4a3ed19a3544f2/1/0/101005000000346-0.jpg',
+        { id: 'ultragear-27', name: 'LG UltraGear 27"', category: 'monitors', type: 'Gaming monitor', price: 13500, image: 'https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/0d1e62da-95ec-40e6-b2a3-0ef94b03aea3/md08000370-Z-01-jpg',
           specs: ['27 in QHD (2560×1440)', '165 Hz, 1 ms response', 'IPS panel'] },
         { id: 'odyssey-g7-32', name: 'Samsung Odyssey G7 32"', category: 'monitors', type: 'Gaming monitor', price: 22000, image: 'https://m.media-amazon.com/images/I/816plc018HL._AC_SX679_.jpg',
           specs: ['32 in QHD curved', '240 Hz, 1 ms response', 'G-Sync and FreeSync'] },
@@ -28,7 +28,7 @@ const PRODUCTS = [
         // Components
         { id: 'rtx-4070-super', name: 'GeForce RTX 4070 Super', category: 'components', type: 'Graphics card', price: 38000, image: 'https://images.forbesjapan.com/media/article/68642/images/main_image_4a1ba940f67d0da015543b676590f08763e6bfe2.jpg?w=800',
           specs: ['12 GB GDDR6X', 'Ray tracing and DLSS 3', '1440p and light 4K gaming'] },
-        { id: 'rx-7800-xt', name: 'Radeon RX 7800 XT', category: 'components', type: 'Graphics card', price: 33500, image: 'https://www.dateks.lv/images/pic/2400/2400/016/1493.jpg',
+        { id: 'rx-7800-xt', name: 'Radeon RX 7800 XT', category: 'components', type: 'Graphics card', price: 33500, image: 'https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11330_02_7800xt_pulse_16gddr6_dual-fan/rx7800xt_pulse_full_box_card_amd_374x265.ashx?v=3f4a63c04f6b4fb7b844fe636be7ea42',
           specs: ['16 GB GDDR6', 'Ray tracing and FSR 3', 'Strong 1440p performance'] },
         { id: 'rtx-4060', name: 'GeForce RTX 4060', category: 'components', type: 'Graphics card', price: 20500, image: 'https://www.pny.com/productimages/6EB0942C-A195-420F-A3A2-B00600FB8234/images/PNY-RTX-4060-8GB-VERTO-Dual-Fan-ra-logo.png',
           specs: ['8 GB GDDR6', 'DLSS 3 support', 'Built for 1080p gaming'] },
