@@ -7,6 +7,11 @@
     const USERS_KEY = 'techzoneUsers';
     const SESSION_KEY = 'techzoneSession';
     const params = new URLSearchParams(window.location.search);
+    const ADMIN_EMAIL = 'mohamed.allam.0406@gmail.com';
+    const ADMIN_PASSWORD_SALT = 'techzone-demo-admin-v1';
+    const ADMIN_PASSWORD_HASH = 'a28f25b107f60b19f735275b0eeda07c60b491f1feea8ca25caef1bb6cae7e74';
+    const ADMIN_NAME = 'Mohamed';
+    const adminLoginAttempt = params.get('admin') === '1';
 
     // ---------------- helpers ----------------
     function readUsers() {
@@ -85,7 +90,10 @@
 
     // Already logged in? Skip the form.
     const existing = window.TechZone && window.TechZone.auth && window.TechZone.auth.getSession();
-    if (existing) { window.location.replace(safeNext()); return; }
+    if (existing && (existing.role === 'admin' || !adminLoginAttempt)) {
+        window.location.replace(safeNext());
+        return;
+    }
 
     // Wires blur/input validation for a validators map; returns validate-all fn
     function wireValidation(form, validators) {
@@ -215,6 +223,8 @@
     if (loginForm) {
         if (params.get('registered') === '1') {
             showAlert('success', 'Account created successfully! Please log in.');
+        } else if (adminLoginAttempt) {
+            showAlert('error', 'Admin access only. Please log in with the administrator account.');
         } else if (next) {
             showAlert('error', 'Please log in to continue.');
         }
@@ -238,8 +248,38 @@
             btn.disabled = true;
             try {
                 const email = loginForm.elements.email.value.trim().toLowerCase();
+                const password = loginForm.elements.password.value;
+                const adminHash = await hashPassword(password, ADMIN_PASSWORD_SALT);
+
+                // Demo administrator account for the local project presentation.
+                if (email === ADMIN_EMAIL && adminHash === ADMIN_PASSWORD_HASH) {
+                    const adminSession = JSON.stringify({
+                        name: ADMIN_NAME,
+                        email: ADMIN_EMAIL,
+                        role: 'admin'
+                    });
+                    try {
+                        localStorage.removeItem(SESSION_KEY);
+                        sessionStorage.removeItem(SESSION_KEY);
+                        (loginForm.elements.remember.checked ? localStorage : sessionStorage)
+                            .setItem(SESSION_KEY, adminSession);
+                    } catch (err) {
+                        showAlert('error', 'Could not start your session. Please make sure browser storage is enabled.');
+                        return;
+                    }
+                    window.location.href = safeNext();
+                    return;
+                }
+
+                if (adminLoginAttempt) {
+                    showAlert('error', 'Incorrect administrator email or password.');
+                    loginForm.elements.password.value = '';
+                    loginForm.elements.password.focus();
+                    return;
+                }
+
                 const user = readUsers().find(u => u.email === email);
-                const hash = user ? await hashPassword(loginForm.elements.password.value, user.salt) : null;
+                const hash = user ? await hashPassword(password, user.salt) : null;
 
                 // Same message for unknown email and wrong password (don't reveal which accounts exist)
                 if (!user || hash !== user.hash) {
