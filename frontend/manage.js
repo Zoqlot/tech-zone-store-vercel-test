@@ -21,6 +21,13 @@
     const form = $('productForm');
     if (!form) return;
 
+    // Demo-only front-end check: require the administrator session.
+    const session = window.TechZone && window.TechZone.auth && window.TechZone.auth.getSession();
+    if (!session || session.role !== 'admin') {
+        window.location.replace('login.html?admin=1&next=manage.html');
+        return;
+    }
+
     const panel = form.closest('.manage-panel');
     const formTitle = $('formTitle');
     const submitBtn = $('submitBtn');
