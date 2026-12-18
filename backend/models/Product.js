@@ -38,6 +38,11 @@ const productSchema = new mongoose.Schema(
             min: 0
         },
 
+        image: {
+            type: String,
+            required: false
+        },
+
         specs: {
             type: [String],
             required: true
