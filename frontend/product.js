@@ -156,7 +156,15 @@
                     }
                 });
 
-                media.innerHTML = ICONS[p.category] || '';
+                if (p.image) {
+                    const img = el('img');
+                    img.src = p.image;
+                    img.alt = p.name;
+                    img.loading = 'lazy';
+                    media.appendChild(img);
+                } else {
+                    media.innerHTML = ICONS[p.category] || '';
+                }
 
                 const body = el('div', 'catalog-card-body');
 
